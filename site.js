@@ -117,13 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
       try { localStorage.setItem(roleStorageKey, role); } catch (_) { /* Privacy mode fallback */ }
     };
 
-    // nudge is now published: keep it with the other Steam releases.
-    const nudgeCard = document.querySelector('[data-win-id="indev-nudge"]');
-    const steamGrid = [...document.querySelectorAll('body[data-page="games"] main.section > section')]
-      .find((section) => section.querySelector('.section-heading .fa-steam-symbol'))?.querySelector('.grid');
-    if (nudgeCard && steamGrid) {
-      steamGrid.prepend(nudgeCard);
-    }
     const projectCards = [...document.querySelectorAll('body[data-page="games"] .mac-window[data-win-id]')];
     projectCards.forEach((card) => {
       const title = card.querySelector('.win-title')?.textContent || '';
